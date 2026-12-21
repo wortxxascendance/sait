@@ -331,6 +331,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<!--demo-buy--><style>
+:root{--dbb:64px}
+html{scroll-padding-top:var(--dbb)}
+.db,.db-b{background:#e3a45a;color:#1b130a;font-family:var(--bf)}
+.db{min-height:62vh;min-height:62svh;display:flex;align-items:center;padding:44px 0 4px}
+.db .wrap{width:100%}
+.db-h{font:800 clamp(46px,8vw,112px)/1 var(--bf);letter-spacing:-.04em}
+.db p{margin-top:22px;max-width:620px;font:600 clamp(18px,1.7vw,24px)/1.4 var(--bf)}
+.db-a{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.db-k{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 34px;border-radius:16px;background:#1b130a;color:#fff;font:800 19px/1 var(--bf);white-space:nowrap}
+.db-k:hover{background:#000}
+.db-t{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 24px;border-radius:16px;border:2px solid #1b130a;font:700 17px/1 var(--bf);white-space:nowrap}
+.db-t:hover{background:rgba(27,19,10,.1)}
+.db-k:focus-visible,.db-t:focus-visible{outline:3px solid #1b130a;outline-offset:3px}
+.db-b{position:sticky;top:0;z-index:60;height:var(--dbb)}
+.db-b .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;transition:opacity .2s}
+.db-b b{font:800 clamp(16px,1.5vw,20px)/1.15 var(--bf);letter-spacing:-.01em}
+.db-b .db-k{height:46px;padding:0 20px;border-radius:12px;font-size:16px}
+.db-b.q .wrap{opacity:0;visibility:hidden}
+.hd{position:sticky;top:var(--dbb);margin-bottom:-79px}
+body:not(:has(.mm.on)) .hd{z-index:39}
+.mm{padding-top:146px}
+.dl-pill,.dl-tip{display:none!important}
+@media(max-width:760px){.hd{margin-bottom:-67px}.db-k,.db-t{flex:1 1 auto}.db-b .db-k{flex:none}}
+</style>
+<aside class="db" id="db" aria-label="Демо-версия сайта"><div class="wrap">
+  <div class="db-h">Это <span style="white-space:nowrap">демо-версия</span> сайта</div>
+  <p>Чтобы пользоваться сайтом, его нужно купить. После покупки уберём эту плашку и перенесём сайт на ваш собственный адрес.</p>
+  <div class="db-a"><a class="db-k" href="https://wa.me/79044355037?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%C2%AB%D0%9B%D1%8C%D0%B2%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0%C2%BB." target="_blank" rel="noopener">Купить сайт</a><a class="db-t" href="tel:+79044355037">+7 904 435-50-37</a></div>
+</div></aside>
+<div class="db-b" id="dbb"><div class="wrap"><b>Это демо-версия сайта</b><a class="db-k" href="https://wa.me/79044355037?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%C2%AB%D0%9B%D1%8C%D0%B2%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0%C2%BB." target="_blank" rel="noopener">Купить сайт</a></div></div>
+<script>(function(){var d=document,p=d.getElementById('db'),b=d.getElementById('dbb');
+if('IntersectionObserver'in window)new IntersectionObserver(function(e){b.classList.toggle('q',e[0].isIntersecting)}).observe(p.querySelector('.db-a'));
+d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#bg')&&scrollY<p.offsetHeight)scrollTo({top:p.offsetHeight,behavior:'instant'})},true)})();</script><!--/demo-buy-->
 
 <header class="hd" id="hd"><div class="wrap">
   <a href="#top" class="logo" aria-label="Львиное сердце"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 16l-2-8 6 4 5-6 5 6 6-4-2 8z" fill="currentColor"/><path d="M24 42C12 34 10 29 10 25.5a7 7 0 0 1 14-2.5 7 7 0 0 1 14 2.5C38 29 36 34 24 42z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>Львиное сердце<small>Дом у озера · Новокузнецк</small></span></a>
