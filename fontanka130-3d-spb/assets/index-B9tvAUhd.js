@@ -4293,6 +4293,7 @@ void main(){
 #ifdef INNER
   L += vec3(1., .70, .42) * uEve * (vA.z > .5 ? .22 + .95 * st.r : .34) * ao * (.6 + .4 * N.y) ;
 #endif
+  if (uLook > .5 && uKind == 1.) { float q = smoothstep(10., 1., length(eye - vW)); b = mix(b, max(b, vec3(.085, .078, .072)), q * step(N.y, -.5)); L += mix(vec3(1.5, 1.5, 1.55), vec3(1.5, 1., .6), uEve) * q * (N.y < -.5 ? 1. : .25); }
   vec3 c = b * L + emi;
   if (uKind == 2.) { float hh = clamp(vW.y / 60., 0., 1.); c += b * vec3(1., .8, .56) * uEve * ao * (.62 + .38 * N.y * -1. + .3) * mix(1.15, .7, hh) * .62; }
   if (uKind == 1.) { float up = exp(-max(vW.y - 4.3, 0.) * .16); c += b * vec3(1., .74, .46) * uEve * ao * up * .62; }
